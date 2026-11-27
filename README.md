@@ -1,122 +1,138 @@
-# BugMagnet API
+# BugMagnet API — Quality Engineering & Test Automation Portfolio
 
-> A deliberately flawed e-commerce REST API designed for QA Engineers to practice automated testing, edge-case discovery, and security auditing.
-
----
-
-## The Challenge: Find all 50 bugs
-
-On the surface, BugMagnet API is a standard Node.js backend for an IT/developer merchandise store. It features pagination, inventory control, order processing, JWT authentication, and interactive Swagger docs. 
-
-However, I've intentionally injected **exactly 50 bugs** into the codebase. 
-
-These range from simple mathematical off-by-one errors and floating-point inventory issues to SQL injections, missing authorization guards, and event-loop-blocking traps.
-
-Your goal is to treat this as a black-box (or gray-box) target. Build an automated test suite using Playwright, Postman, REST Assured, Cypress, or pytest to expose every discrepancy.
-
-> **Need the answer key?**  
-> All 50 bugs, their categories, and reproduction steps are documented in [BUGS.md]. Try not to peek until you've run your tests!
+An end-to-end API testing and quality engineering portfolio built around a custom Node.js e-commerce REST API with 50 intentional, documented defects. Designed to showcase automated defect detection, contract validation, resilience testing, and executive-ready quality reporting.
 
 ---
 
-## Chaos Engineering & Resilience Testing
+## Project Purpose
 
-Real-world microservices are erratic. BugMagnet API includes built-in chaos triggers controlled via custom HTTP request headers so you can test client-side timeout configurations and retry/backoff policies:
+This project is structured in two layers:
 
-| Header | Example Value | Behavior & Purpose |
-|---|---|---|
-| `x-delay` | `5000` | Simulates latency (in milliseconds) via a **blocking event-loop freeze**. Use this to test strict client timeouts, connection dropouts, and race condition handling. |
-| `x-simulate-flakiness` | `true` | Introduces intermittent failures by returning `502 Bad Gateway` **~30% of the time**. Use this to validate your automated retry strategies, idempotency keys, and jittered exponential backoffs. |
+**Layer 1 — System Under Test (SUT):**
+A realistic e-commerce REST API (products catalog, order placement, JWT authentication) with 50 categorized defects injected across input validation, pagination logic, business rules, HTTP standards compliance, and security. The API also exposes chaos engineering hooks (`x-delay`, `x-simulate-flakiness`) for resilience testing. All defects are cataloged in [`BUGS.md`](./BUGS.md) (the **Defect Catalog / Test Oracle**).
 
-### Chaos Header Example
+**Layer 2 — Multi-Layer Test Automation & Quality Reporting Pipeline:**
+A growing suite of automated tests (functional, contract, data-driven, performance, security) with CI/CD integration and a live quality dashboard — designed to validate every defect in the catalog and demonstrate professional QA engineering practices end to end.
+
+---
+
+## Quality Engineering Roadmap
+
+| Phase | Milestone | Scope | Status |
+|-------|-----------|-------|--------|
+| Phase 1 | Core API (SUT) & Defect Catalog | Node.js/SQLite API, 50 intentional bugs, Swagger UI, `BUGS.md` | Completed |
+| Phase 1 | Functional, Contract & DDT Suite | Postman Starter & Enterprise collections, Newman, `ajv` JSON Schema validation, CSV/JSON Data-Driven Testing | In Progress |
+| Phase 2 | Containerization, Codespaces & CI/CD | `Dockerfile`, `docker-compose.yml`, GitHub Codespaces (`.devcontainer`), GitHub Actions workflow | Planned |
+| Phase 2 | Live QA Quality Dashboard | Automated GitHub Pages report hub (`htmlextra`, KPI metrics, static API docs) | Planned |
+| Phase 3 | Performance & Chaos Testing | k6 Load/Stress tests with SLA thresholds + `x-delay` / `x-simulate-flakiness` resilience tests | Planned |
+| Phase 3 | Security Scanning (DAST) & Strategy | OWASP ZAP API Scan, `TEST_STRATEGY.md`, interactive 50-bug Traceability Matrix | Planned |
+
+---
+
+## System Under Test (SUT) Overview
+
+### Built-in Chaos Engineering Hooks
+
+The API exposes two request headers that simulate real-world infrastructure failures, useful for testing timeout handling, retry logic, and circuit-breaker patterns.
+
+| Header | Example | Behavior |
+|--------|---------|----------|
+| `x-delay` | `5000` | Blocks the Node.js event loop for the specified duration (ms) via a synchronous `while` loop — simulates server-side latency for timeout and concurrency testing. |
+| `x-simulate-flakiness` | `true` | Returns `502 Bad Gateway` approximately 30% of the time — simulates intermittent upstream failures for retry/backoff testing. |
+
 ```bash
 curl -X GET http://localhost:3000/products \
-  -H "x-simulate-flakiness: true" \
-  -H "x-delay: 2000"
+  -H "x-delay: 2000" \
+  -H "x-simulate-flakiness: true"
 ```
+
+### API Endpoints Summary
+
+#### System & Auth
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| `GET` | `/health` | — | System health check |
+| `GET` | `/api-docs` | — | Swagger UI documentation |
+| `POST` | `/login` | — | Authenticate and receive a JWT Bearer token |
+| `GET` | `/login/debug` | — | Debug endpoint (intentional security vulnerability) |
+
+#### Products
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| `GET` | `/products` | — | List products (paginated, sortable, searchable via `?page`, `?limit`, `?search`, `?sort`) |
+| `GET` | `/products/:id` | — | Retrieve a single product by ID |
+| `POST` | `/products` | Bearer | Create a new product |
+| `PUT` | `/products/:id` | — | Update a product (missing auth — intentional) |
+| `DELETE` | `/products/:id` | Bearer | Delete a product |
+
+#### Orders
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| `POST` | `/orders` | — | Place a new order (deducts stock, calculates total) |
+| `GET` | `/orders` | — | List all orders |
+| `GET` | `/orders/:id` | — | Retrieve a single order by ID |
 
 ---
 
 ## Tech Stack
 
-| Technology | Role | Details |
-|---|---|---|
-| **Node.js** | Runtime | Lightweight, event-driven JavaScript engine |
-| **Express.js** | Web Framework | Minimalist routing, middleware, and request handling |
-| **SQLite (`better-sqlite3`)** | Database | Embedded relational database running in WAL mode with foreign keys enabled |
-| **`@faker-js/faker`** | Data Generation | Dynamically generates realistic IT & developer swag for seeding |
-| **Swagger / OpenAPI** | API Documentation | Interactive UI and OpenAPI 3.0 specification (`swagger-ui-express`) |
+| Technology | Role |
+|------------|------|
+| Node.js | Runtime |
+| Express.js | Web framework and middleware |
+| SQLite (`better-sqlite3`) | Embedded database (WAL mode, foreign keys enabled) |
+| `@faker-js/faker` | Seed data generation (500 developer-themed products) |
+| Swagger / OpenAPI 3.0 | Interactive API documentation (`swagger-ui-express` + `swagger-jsdoc`) |
+| `jsonwebtoken` | JWT-based authentication |
 
 ---
 
-## Getting Started
+## Local Setup & Quick Start
 
 ### 1. Clone & Install
-```bash
-# Clone the repository
-git clone https://github.com/your-username/bugmagnet-api.git
-cd bugmagnet-api
 
-# Install dependencies
+```bash
+git clone https://github.com/bborisovv/bugmagnet-api.git
+cd bugmagnet-api
 npm install
 ```
 
-### 2. Launch the Application
+### 2. Start the Server
+
 ```bash
-# Production mode
+# Production
 npm start
 
-# — or Dev mode with auto-reload —
+# Development (auto-reload on file changes)
 npm run dev
 ```
 
-### 3. Access the API & Docs
-- **API Base URL**: [http://localhost:3000](http://localhost:3000)
-- **Interactive Swagger UI**: [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
-- **Health Check**: [http://localhost:3000/health](http://localhost:3000/health)
+### 3. Access Points
 
-> **Note**: On initial launch, the embedded database (`bugmagnet.db`) automatically seeds itself with 500 developer-themed products. To reset the data, simply delete `bugmagnet.db` and restart the server.
+| URL | Description |
+|-----|-------------|
+| `http://localhost:3000` | API base URL |
+| `http://localhost:3000/api-docs` | Interactive Swagger UI |
+| `http://localhost:3000/health` | Health check endpoint |
 
----
+### Resetting Test Data
 
-## Authentication & Roles
+The seeder (`src/database/seeder.js`) automatically populates the `products` table with **500 uniquely-named developer-themed products** on the first startup if the table is empty. The database runs in SQLite WAL mode, producing up to three files: `bugmagnet.db`, `bugmagnet.db-wal`, and `bugmagnet.db-shm`.
 
-Administrative endpoints (creating products, modifying catalog records) require a signed JWT Bearer token:
+To wipe the database and re-seed from scratch:
 
-1. **Obtain Token via `/login`**:
-   You need to send a POST request with a valid `username` and `password`. 
-   *(Hint: The admin was sloppy and left a debug endpoint open somewhere. Find it to get the credentials!)*
-2. **Attach Token to Protected Requests**:
-   ```
-   Authorization: Bearer <your_jwt_token_here>
-   ```
+```bash
+# Delete the database files and restart the server
+npm run reset
+```
 
-*(Keep in mind that the authentication and authorization mechanisms might intentionally be flawed!)*
+This runs the `reset-db` script (which removes all three SQLite files) followed by `npm start`, which re-creates the schema and seeds 500 fresh products.
 
 ---
 
-## Endpoints Summary
+## License
 
-For comprehensive schemas and request/response models, check the [Swagger Documentation](http://localhost:3000/api-docs). Below is a high-level summary of the core routes:
-
-### Authentication
-- `POST /login` — Authenticate and receive a JWT Bearer token
-- `GET /login/debug` — Administrative credential diagnostic endpoint
-
-### Products
-- `GET /products` — List products (supports pagination, sort, and search)
-- `GET /products/:id` — Retrieve a single product by ID
-- `POST /products` — Create a new product (Admin)
-- `PUT /products/:id` — Update or upsert an existing product
-- `DELETE /products/:id` — Delete a product from inventory
-
-### Orders
-- `POST /orders` — Place a new customer order (deducts stock and calculates total price)
-- `GET /orders` — Retrieve all past orders
-- `GET /orders/:id` — Retrieve order details by ID
-
----
-
-### Ready to test?
-
-Spin up the server, point your test runner to `http://localhost:3000`, and see how many of the 50 bugs your suite can catch. Happy testing!
+[MIT](./LICENSE)
