@@ -1,0 +1,30 @@
+{
+  "name": "bugmagnet-api",
+  "version": "1.0.0",
+  "description": "BugMagnet API — A clean e-commerce REST API for QA engineers, featuring Products and Orders.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "reset-db": "node -e \"const fs = require('fs'); ['bugmagnet.db', 'bugmagnet.db-wal', 'bugmagnet.db-shm'].forEach(f => fs.rmSync(f, { force: true }));\"",
+    "reset": "npm run reset-db && npm start"
+  },
+  "keywords": [
+    "qa",
+    "testing",
+    "api",
+    "e-commerce",
+    "express",
+    "sqlite"
+  ],
+  "author": "BugMagnet Team",
+  "license": "MIT",
+  "dependencies": {
+    "@faker-js/faker": "^9.3.0",
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
