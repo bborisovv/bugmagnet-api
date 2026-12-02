@@ -1,6 +1,6 @@
 # BugMagnet API
 
-An end-to-end API testing and quality engineering portfolio built around a custom Node.js e-commerce REST API with 50 intentional, documented defects. Designed to showcase automated defect detection, contract validation, resilience testing, and executive-ready quality reporting.
+An end-to-end API testing and quality engineering portfolio built around a custom Node.js e-commerce REST API for IT and developer merchandise **with 50 intentional, documented defects**. Designed to showcase automated defect detection, contract validation, resilience testing, and executive-ready quality reporting.
 
 ## Project Overview
 
@@ -11,14 +11,14 @@ The repository is structured in two parts:
 
 ## Roadmap
 
-| Phase | Milestone | Scope | Status |
-|---|---|---|---|
-| Phase 1 | Core API & Defect Catalog | Node.js/SQLite API, 50 intentional bugs, Swagger UI, `BUGS.md` | Completed |
-| Phase 1 | Functional, Contract & DDT Suite | Postman collections, Newman, `ajv` JSON Schema validation, CSV/JSON Data-Driven Testing | In Progress |
-| Phase 2 | Containerization & CI/CD | `Dockerfile`, `docker-compose.yml`, GitHub Codespaces, GitHub Actions workflow | Planned |
-| Phase 2 | Live Quality Dashboard | Automated GitHub Pages report hub (`htmlextra`, KPI metrics, static API docs) | Planned |
-| Phase 3 | Performance & Chaos Testing | k6 load/stress tests with SLA thresholds and resilience testing (`x-delay`, `x-simulate-flakiness`) | Planned |
-| Phase 3 | Security Scanning & Strategy | OWASP ZAP API scan, `TEST_STRATEGY.md`, 50-bug Traceability Matrix | Planned |
+| Milestone | Scope | Status |
+|---|---|---|
+| Core API & Defect Catalog | Node.js/SQLite API, 50 intentional bugs, Swagger UI, `BUGS.md` | Completed |
+| Functional, Contract & DDT Suite | Postman collections, Newman, `ajv` JSON Schema validation, CSV/JSON Data-Driven Testing | In Progress |
+| Containerization & CI/CD | `Dockerfile`, `docker-compose.yml`, GitHub Codespaces, GitHub Actions workflow | Planned |
+| Live Quality Dashboard | Automated GitHub Pages report hub (`htmlextra`, KPI metrics, static API docs) | Planned |
+| Performance & Chaos Testing | k6 load/stress tests with SLA thresholds and resilience testing (`x-delay`, `x-simulate-flakiness`) | Planned |
+| Security Scanning & Strategy | OWASP ZAP API scan, `TEST_STRATEGY.md`, 50-bug Traceability Matrix | Planned |
 
 ## API Overview
 
@@ -63,10 +63,10 @@ curl -X GET http://localhost:3000/products \
 ## Getting Started
 
 ```bash
-git clone [https://github.com/bborisovv/bugmagnet-api.git](https://github.com/bborisovv/bugmagnet-api.git)
+git clone https://github.com/bborisovv/bugmagnet-api.git
 cd bugmagnet-api
 npm install
-npm start        # or `npm run dev` for auto-reload
+npm start   # or 'npm run dev' for auto-reload
 ```
 
 Once running, the server is available at:
